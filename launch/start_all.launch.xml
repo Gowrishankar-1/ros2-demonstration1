@@ -1,0 +1,19 @@
+<launch>
+    <!-- set Parameters -->   
+    <set_parameter name="use_sim_time" value="true" />
+    <!-- SLAM -->
+    <include file="$(find-pkg-share nav2_bringup)/launch/slam_launch.py" />
+    <!-- Navigation -->
+    <include file="$(find-pkg-share ecte477)/launch/navigation_launch.py">
+       <arg name="params_file" value="$(find-pkg-share ecte477)/params/nav2_params.yaml"/>
+    </include>
+    <!-- Exploration -->
+    <node name="explore_tb3" pkg="ecte477_starter_python" exec="maze_explorer3" output="screen"/>
+
+    <!-- My Node -->
+    <node name="demo1_node" pkg="demonstration1" exec="my_node" output="screen"/>
+
+    <!-- RViz (don't change) -->
+    <node name="rviz2" pkg="rviz2" exec="rviz2" args="-d $(find-pkg-share demonstration1)/config/my_layout.rviz"/>
+
+</launch>
